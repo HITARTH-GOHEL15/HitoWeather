@@ -1,255 +1,197 @@
+# 🌤 Weatherly
 
-# 🌦️ Weatherly — Flutter Weather App
-
-**License:** Flutter · OpenWeather API
-
-Weatherly is a modern Flutter-based weather application that provides **real-time weather information** and a **5-day future weather forecast** for any city or the user’s current location.
-
-The app uses the **OpenWeather API** and requires **location permission** to deliver accurate, location-based weather updates with a clean and intuitive user interface.
+A modern, beautifully designed Flutter weather application with real-time weather data, city search, hourly forecasts, and a 5-day outlook — wrapped in a deep cosmic dark theme with electric teal and amber accents.
 
 ---
 
-## 🌟 Overview
+## Screenshots
 
-Weatherly is designed as:
-- A **daily-use weather app** for real users
-- A **portfolio-grade Flutter project** demonstrating real-world API usage and location handling
-
-The app focuses on:
-- Accurate weather data
-- City-based search
-- GPS-based weather using location permission
-- Clean and responsive UI
+| Splash | Onboarding | Home |
+|--------|------------|------|
+| Deep cosmic intro with animated logo ring | 3-step onboarding with Lottie animations | Live weather with glass-morphism cards |
 
 ---
 
-## 🧠 What Weatherly Does
+## Features
 
-- 🌍 Shows **current weather conditions**
-- 📅 Displays a **5-day future weather forecast**
-- 🔍 Allows users to **search weather by city name**
-- 📍 Uses **device location (with user permission)** to fetch local weather
-- 🌡️ Displays temperature, feels-like, humidity, wind, pressure, and visibility
-- 🔄 Handles loading states, errors, and permission flow properly
-
----
-
-## ✨ Features
-
-### 🌤️ Current Weather
-- Current temperature
-- Weather condition (clear, clouds, smoke, rain, etc.)
-- Feels-like temperature
-- City name and country
-- Dynamic UI based on weather condition
-
-### 📆 5-Day Weather Forecast
-- Daily forecast for the next 5 days
-- Minimum and maximum temperature
-- Weather icons and descriptions
-- Clean list-based forecast layout
-
-### 🔍 City Search
-- Search weather by city name
-- Instant weather update on search
-- Supports global cities
-
-### 📍 Location Permission
-- Requests user permission for location access
-- Fetches weather based on current GPS location
-- Gracefully handles permission denial
-
-### 📊 Weather Details
-- Humidity
-- Wind speed and direction
-- Visibility
-- Pressure
-- Cloudiness
-- Sunrise and sunset time
+- **Real-time weather** — live conditions fetched via OpenWeatherMap API
+- **GPS location** — auto-detects your current city on launch
+- **City search** — search any city worldwide with smart suggestions
+- **Hourly forecast** — next 6 time slots with icons and temperatures
+- **5-day forecast** — daily min/max temperatures with weather icons
+- **Weather grid** — 9 detailed stats: humidity, wind, visibility, pressure, cloudiness, rain volume, sunrise, sunset, and wind direction
+- **Dynamic backgrounds** — gradient and Lottie animation change based on weather condition and day/night
+- **Onboarding flow** — shown once on first launch, skippable
+- **Pull to refresh** — swipe down to reload weather data
 
 ---
 
-## 🧰 Tech Stack
+## Tech Stack
 
-### 🔹 Frontend
-- Flutter
-- Dart
-- Material UI
-
-### 🔹 API / Backend
-- OpenWeather API
-- REST API integration
-- JSON response parsing
-
-### 🔹 Architecture
-- Modular Flutter project structure
-- Separation of UI and data logic
-- Clean and maintainable codebase
+| Layer | Technology |
+|-------|-----------|
+| Framework | Flutter 3.x (Dart) |
+| Weather API | [OpenWeatherMap](https://openweathermap.org/api) — Current Weather + 5-day Forecast |
+| Location | `geolocator` + `geocoding` |
+| Storage | `shared_preferences` |
+| Animations | `lottie` |
+| Networking | `http` |
+| Fonts | Space Grotesk · DM Sans |
 
 ---
 
-## ☁️ Data & API Architecture
+## Project Structure
 
-- OpenWeather API is the **single data source**
-- API endpoints used:
-  - Current weather
-  - 5-day / 3-hour forecast (processed as daily)
-- API responses parsed into Flutter models
-- Error and loading state handling implemented
-
----
-
-## 📁 Repository Structure
-
-```text
+```
 lib/
-├── models/
-│   ├── weather_model.dart
-│   └── forecast_model.dart
+├── main.dart                    # App entry point, theme config
+├── SplashScreen.dart            # Animated splash with logo ring
+├── OnBoardingScreen.dart        # 3-page onboarding flow
+├── HomeScreen.dart              # Main weather dashboard
+├── SearchCity.dart              # City search screen
 │
-├── services/
-│   ├── weather_api_service.dart
-│   └── api_constants.dart
+├── model/
+│   └── weather_model.dart       # WeatherModel, HourlyWeather, DailyWeather
 │
-├── screens/
-│   ├── home_screen.dart
-│   ├── search_screen.dart
-│   └── forecast_screen.dart
+├── Services/
+│   └── weather_service.dart     # API calls (current + forecast)
 │
-├── widgets/
-│   ├── weather_card.dart
-│   ├── forecast_tile.dart
-│   └── weather_info_tile.dart
+├── utils/
+│   ├── app_theme.dart           # Design tokens — colors, text styles, glass card
+│   ├── weather_utils.dart       # Helpers: gradients, icons, formatters
+│   └── permission_utils.dart    # Location permission handler
 │
-└── main.dart
-````
+└── widgets/
+    └── weather_grid_widget.dart # 3×3 stats grid
+
+assets/
+├── animations/                  # Lottie JSON files
+│   ├── Screen1.json             # Splash logo animation
+│   ├── Screen2.json             # Onboarding — city search
+│   ├── Screen3.json             # Onboarding — real-time weather
+│   ├── snow.json                # Onboarding — forecasts
+│   └── loading.json             # Loading spinner
+├── fonts/
+│   ├── SpaceGrotesk-*.ttf       # Display font
+│   └── DMSans-*.ttf             # Body font
+└── images/
+    ├── app_icon.png
+    └── logo.png
+```
 
 ---
 
-## 🧩 Architecture Overview
+## Getting Started
 
-* **Models Layer**
-  Handles weather and forecast data parsing from API responses.
+### 1. Prerequisites
 
-* **Services Layer**
-  Manages OpenWeather API calls and networking logic.
+- Flutter SDK `>=3.4.0`
+- Dart SDK `>=3.4.0`
+- An [OpenWeatherMap API key](https://home.openweathermap.org/api_keys) (free tier works)
 
-* **Screens Layer**
-  UI screens for current weather, city search, and 5-day forecast.
-
-* **Widgets Layer**
-  Reusable UI components for weather details and forecast items.
-
-* **Main Entry Point**
-  Initializes the app and manages navigation.
-
-Designed for **clarity, scalability, and real-world usage**.
-
----
-
-## ⚙️ Setup & Run
-
-### 1️⃣ Clone Repository
+### 2. Clone the repo
 
 ```bash
 git clone https://github.com/your-username/weatherly.git
 cd weatherly
 ```
 
-### 2️⃣ OpenWeather API Configuration
+### 3. Add your API key
 
-* Create an account on **OpenWeather**
-* Generate an API key
-* Add your API key to the project configuration
-
-Example:
+Open `lib/Services/weather_service.dart` and replace the placeholder:
 
 ```dart
-const String apiKey = "YOUR_API_KEY";
+const String apiKey = 'YOUR_API_KEY_HERE';
 ```
 
-⚠️ **Never commit API keys to GitHub**
+### 4. Add fonts
 
----
+Download and place in `assets/fonts/`:
 
-### 3️⃣ Location Permission
+- **Space Grotesk** — https://fonts.google.com/specimen/Space+Grotesk
+    - `SpaceGrotesk-Regular.ttf`, `Medium.ttf`, `SemiBold.ttf`, `Bold.ttf`
+- **DM Sans** — https://fonts.google.com/specimen/DM+Sans
+    - `DMSans-Regular.ttf`, `Medium.ttf`, `SemiBold.ttf`
 
-* App requests location permission at runtime
-* Required to fetch weather based on current location
-* Works even without permission using city search
-
----
-
-### 4️⃣ Run App
+### 5. Install dependencies
 
 ```bash
 flutter pub get
+```
+
+### 6. Run the app
+
+```bash
 flutter run
 ```
 
 ---
 
-## 🔐 Security Notes
+## Design System
 
-* API keys must be kept private
-* Do not hardcode sensitive credentials
-* Handle user permissions responsibly
+The entire UI is built around a single `AppTheme` class in `lib/utils/app_theme.dart`.
 
----
+| Token | Value | Usage |
+|-------|-------|-------|
+| `bgDeep` | `#080B14` | Scaffold background |
+| `bgMid` | `#0A1628` | Section backgrounds |
+| `bgCard` | `#0D1B2A` | Card surfaces |
+| `teal` | `#00E4BE` | Primary accent, active states |
+| `amber` | `#FFB43C` | Secondary accent, wind/pressure icons |
+| `textPrimary` | `#E8F4F0` | Headings, temperature |
+| `textSecondary` | `#7EA8BC` | Labels, descriptions |
+| `textMuted` | `#3D6070` | Hints, timestamps |
+| `glassBorder` | `#FFFFFF14` | Glass card border |
+| `glassFill` | `#FFFFFF08` | Glass card fill |
 
-## 🧪 Testing
-
-* Test city search with valid and invalid names
-* Test location permission allow/deny flow
-* Verify 5-day forecast accuracy
-* Test on emulator and real device
-
----
-
-## 📌 Roadmap
-
-* ⭐ Favorite cities
-* 🌙 Dark mode
-* 🔔 Weather alerts
-* 🌐 Multi-language support
-* 📊 Weather charts
+Fonts: `SpaceGrotesk` for display/numeric values · `DMSans` for body copy.
 
 ---
 
-## 🤝 Contributing
+## Dependencies
 
-Contributions are welcome!
-
-### Steps to Contribute
-
-1. Fork the repository
-2. Create a feature branch
-3. Commit clean and readable code
-4. Open a Pull Request
-
----
-
-## 📜 Disclaimer
-
-Weather data is provided by **OpenWeather**.
-This project is created for **educational and portfolio purposes** only.
+```yaml
+geolocator: ^14.0.2       # GPS location
+geocoding: ^4.0.0         # Reverse geocoding
+shared_preferences: ^2.5.3 # Onboarding state persistence
+lottie: ^3.3.1            # Animations
+http: ^1.6.0              # API requests
+intl: ^0.20.2             # Date/time formatting
+shimmer: ^3.0.0           # Loading shimmer effect
+smooth_page_indicator: ^1.1.0 # Page dots
+```
 
 ---
 
-## 👨‍💻 Author
+## Android Permissions
 
-**Devendra Jethva**
-Flutter Developer | App Developer
+Add to `android/app/src/main/AndroidManifest.xml`:
+
+```xml
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+```
 
 ---
 
-## ⭐ Support This Project
+## iOS Permissions
 
-If you like Weatherly:
+Add to `ios/Runner/Info.plist`:
 
-* ⭐ Star the repository
-* 🍴 Fork it
-* 🤝 Contribute
-* 📢 Share with others
+```xml
+<key>NSLocationWhenInUseUsageDescription</key>
+<string>Weatherly needs your location to show local weather.</string>
+<key>NSLocationAlwaysUsageDescription</key>
+<string>Weatherly needs your location to show local weather.</string>
+```
 
+---
 
+## License
+
+MIT License. See [LICENSE](LICENSE) for details.
+
+---
+
+> Built with Flutter · Powered by OpenWeatherMap
